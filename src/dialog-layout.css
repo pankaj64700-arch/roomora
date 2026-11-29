@@ -1,0 +1,122 @@
+html:has(body > .dialog-overlay),
+body:has(> .dialog-overlay) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body > .dialog-overlay {
+  --dialog-screen-height: 100vh;
+  position: fixed;
+  inset: auto 0 auto;
+  top: var(--dialog-viewport-top, 0px);
+  height: var(--dialog-viewport-height, var(--dialog-screen-height));
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  z-index: 1000;
+}
+
+@supports (height: 100dvh) {
+  body > .dialog-overlay { --dialog-screen-height: 100dvh; }
+}
+
+body > .trust-page-backdrop { z-index: 1001; }
+
+.dialog-overlay > .auth-modal,
+.dialog-overlay > .trust-page {
+  min-height: 0;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 54px 18px;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 800px) {
+  body > .modal-backdrop {
+    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    background: rgba(20, 36, 27, .46) !important;
+    backdrop-filter: none;
+  }
+
+  .dialog-overlay > .auth-modal {
+    width: 100%;
+    max-width: 560px;
+    margin: 0;
+    padding: 16px 15px 20px;
+    background: #fffef9 !important;
+    backdrop-filter: none;
+  }
+
+  .dialog-overlay > .auth-modal .modal-close {
+    position: sticky;
+    float: right;
+    top: 0;
+    margin: -2px -2px 2px 8px;
+    z-index: 5;
+  }
+
+  .dialog-overlay > .auth-modal :is(input, select, textarea) {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .dialog-overlay > .auth-modal .form-label {
+    margin-bottom: 12px;
+  }
+
+  .dialog-overlay > .auth-modal .auth-submit {
+    min-height: 44px;
+  }
+
+  .dashboard-shell {
+    background: #f5f7f3 !important;
+  }
+
+  .dash-content {
+    padding-inline: var(--ro-page-gutter, 12px);
+  }
+
+  .dash-content :is(.dash-panel, .marketplace-panel, .workspace-card, .chat-layout, .chat-list, .chat-thread,
+    .chat-item-strip, .chat-thread-head, .chat-composer, .subscription-balance, .dash-empty) {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+  }
+
+  .dash-content :is(.dash-panel, .marketplace-panel) {
+    padding: 12px 0 18px;
+  }
+
+  .dash-content :is(.dash-panel, .finance-panel) + :is(.dash-panel, .finance-panel) {
+    border-top: 1px solid #d6dfd7 !important;
+  }
+
+  .dash-content :is(.workspace-card, .chat-list, .chat-thread) {
+    padding-inline: 0;
+  }
+
+  .market-image-card,
+  .market-image-card:hover {
+    background: #fffefb !important;
+    border: 1px solid #dbe4da !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+    transform: none;
+  }
+
+  .market-image-card :is(.market-image-card-info, .market-card-open, .market-card-actions) {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .market-image-card-info { padding: 8px 9px; }
+  .market-image-card-info strong { font-size: .85rem; }
+  .market-image-card-info small { font-size: .72rem; }
+}
