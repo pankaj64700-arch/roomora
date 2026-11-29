@@ -1,3 +1,122 @@
+-- A fresh project needs the marketplace tables before the chat foreign keys
+-- and the modern subscription and token tables before the billing migrations.
+begin;
+
+do $$
+begin
+  if not exists (
+    select 1 from information_schema.columns where table_schema = 'public'
+      and table_name = 'subscription_plans' and column_name = 'token_allowance'
+  ) then
+    alter table public.subscription_plans add column token_allowance integer
+      not null default 0 check (token_allowance >= 0);
+    update public.subscription_plans set token_allowance = monthly_tokens;
+  end if;
+end
+$$;
+
+create table if not exists public.marketplace_items (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  category text not null check (category in ('room', 'furniture', 'second_hand', 'stationery', 'other')),
+  title text not null,
+  description text not null default '',
+  price numeric not null default 0,
+  city text not null default '',
+  locality text not null default '',
+  status text not null default 'published' check (status in ('published', 'expired', 'paused')),
+  tokens_charged integer not null default 5 check (tokens_charged = 5),
+  published_at timestamptz not null default now(),
+  expires_at timestamptz not null default (now() + interval '1 month'),
+  created_at timestamptz not null default now(),
+  image_url text,
+  image_urls text[]
+);
+
+create table if not exists public.marketplace_inquiries (
+  id uuid primary key default gen_random_uuid(),
+  item_id uuid not null references public.marketplace_items(id) on delete cascade,
+  requester_id uuid not null references auth.users(id) on delete cascade,
+  publisher_id uuid not null references auth.users(id) on delete cascade,
+  message text not null check (char_length(btrim(message)) between 1 and 1000),
+  status text not null default 'new' check (status in ('new', 'read', 'closed')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.marketplace_favorites (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  item_id uuid not null references public.marketplace_items(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  unique (user_id, item_id)
+);
+
+create table if not exists public.token_transactions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  amount integer not null,
+  transaction_type text not null check (transaction_type in (
+    'initial_free', 'premium_monthly', 'advertisement', 'refund', 'adjustment', 'marketplace_item'
+  )),
+  reference_id uuid,
+  description text,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.user_subscriptions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  plan_id uuid not null references public.subscription_plans(id),
+  status text not null default 'active' check (status in ('active', 'expired', 'cancelled')),
+  started_at timestamptz not null default now(),
+  current_period_start timestamptz not null default now(),
+  current_period_end timestamptz not null default (now() + interval '1 month'),
+  created_at timestamptz not null default now()
+);
+
+alter table public.marketplace_items enable row level security;
+alter table public.marketplace_inquiries enable row level security;
+alter table public.marketplace_favorites enable row level security;
+alter table public.token_transactions enable row level security;
+alter table public.user_subscriptions enable row level security;
+
+create policy "Published marketplace items are visible" on public.marketplace_items
+  for select to anon, authenticated using (status = 'published' and expires_at > now());
+create policy "Own marketplace items are visible" on public.marketplace_items
+  for select to authenticated using (user_id = (select auth.uid()));
+create policy "Owners can edit marketplace items" on public.marketplace_items
+  for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Owners can remove marketplace items" on public.marketplace_items
+  for delete to authenticated using (user_id = (select auth.uid()));
+create policy "Own marketplace favorites" on public.marketplace_favorites
+  for all to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Participants can view marketplace inquiries" on public.marketplace_inquiries
+  for select to authenticated using ((select auth.uid()) in (requester_id, publisher_id));
+create policy "Requesters can create marketplace inquiries" on public.marketplace_inquiries
+  for insert to authenticated with check (
+    requester_id = (select auth.uid()) and requester_id <> publisher_id
+    and exists (
+      select 1 from public.marketplace_items item where item.id = marketplace_inquiries.item_id
+        and item.user_id = marketplace_inquiries.publisher_id and item.status = 'published' and item.expires_at > now()
+    )
+  );
+create policy "Publishers can update marketplace inquiry status" on public.marketplace_inquiries
+  for update to authenticated using (publisher_id = (select auth.uid())) with check (publisher_id = (select auth.uid()));
+create policy "Own token transactions are visible" on public.token_transactions
+  for select to authenticated using (user_id = (select auth.uid()));
+create policy "Own subscriptions are visible" on public.user_subscriptions
+  for select to authenticated using (user_id = (select auth.uid()));
+
+revoke all on public.marketplace_items, public.marketplace_inquiries, public.marketplace_favorites,
+  public.token_transactions, public.user_subscriptions from public, anon, authenticated;
+grant select on public.marketplace_items to anon, authenticated;
+grant update (category, title, description, price, city, locality, image_url, image_urls), delete
+  on public.marketplace_items to authenticated;
+grant select, insert, delete on public.marketplace_favorites to authenticated;
+grant select, insert, update (status, updated_at) on public.marketplace_inquiries to authenticated;
+grant select on public.token_transactions, public.user_subscriptions to authenticated;
+
 create table if not exists public.marketplace_conversations (
   id uuid primary key default gen_random_uuid(),
   item_id uuid not null references public.marketplace_items(id) on delete cascade,
@@ -127,3 +246,5 @@ begin
  end if;
 end
 $$;
+
+commit;
