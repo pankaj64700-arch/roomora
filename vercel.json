@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/success", "destination": "/index.html" },
+    { "source": "/thank-you", "destination": "/index.html" },
+    { "source": "/error", "destination": "/index.html" },
+    { "source": "/404", "destination": "/index.html" },
+    { "source": "/not-found", "destination": "/index.html" },
+    { "source": "/auth/callback", "destination": "/index.html" },
+    { "source": "/email-verified", "destination": "/index.html" }
+  ]
+}
