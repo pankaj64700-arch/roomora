@@ -128,3 +128,11 @@
   text-align: start;
   font-size: .8125rem;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.ui-btn, .dash-primary, .outline-btn, .auth-submit, .market-save, .market-filter-trigger,
+      .nav-cta, .search-btn, .install-app-btn, .phonepe-cancel-button,
+      .finance-actions > button, .finance-form button):hover {
+    transform: none !important;
+  }
+}
