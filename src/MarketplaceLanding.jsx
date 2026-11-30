@@ -1,9 +1,41 @@
-import React,{useEffect,useMemo} from 'react';
-import {ArrowRight,ShoppingBag} from 'lucide-react';
-import {animate,stagger} from 'animejs';
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, ShoppingBag } from 'lucide-react';
 import MarketplaceCard from './components/marketplace/MarketplaceCard';
-import MarketplaceFilters from './components/marketplace/MarketplaceFilters';
-import {MARKETPLACE_CATEGORIES,groupMarketplaceItems} from './components/marketplace/marketplace';
+import MarketplaceToolbar from './components/marketplace/MarketplaceToolbar';
+import ListingSkeleton from './components/marketplace/ListingSkeleton';
+import { MARKETPLACE_CATEGORIES, groupMarketplaceItems } from './components/marketplace/marketplace';
 import useMarketplaceItems from './hooks/useMarketplaceItems';
 import './marketplace.css';
-export default function MarketplaceLanding({onOpenAuth}){const{items}=useMarketplaceItems(null);const[filter,setFilter]=React.useState('all');const grouped=useMemo(()=>groupMarketplaceItems(items,filter),[items,filter]);const counts=useMemo(()=>Object.fromEntries(MARKETPLACE_CATEGORIES.map(([c])=>[c,groupMarketplaceItems(items,c)[c].length])),[items]);const visible=MARKETPLACE_CATEGORIES.filter(([c])=>grouped[c]?.length>0);useEffect(()=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;animate('.market-landing-row',{opacity:[0,1],translateY:[14,0],delay:stagger(70),duration:500,ease:'out(3)'})},[items.length,filter]);return <section className="market-landing" id="marketplace"><div className="market-landing-head"><div><div className="eyebrow"><ShoppingBag size={14}/> ROOMORA MARKETPLACE</div><h2>Browse by category.</h2><p>Fresh published listings appear here automatically. Sign in for full details.</p></div><button className="outline-btn" onClick={onOpenAuth}>Sign in to view details <ArrowRight size={16}/></button></div><MarketplaceFilters value={filter} onChange={setFilter} counts={counts} className="landing-filters"/>{visible.length?<div className="market-landing-rows">{visible.map(([category,label])=>{const list=grouped[category]||[];return <div className="market-landing-row" key={category}><div className="market-row-title"><h3>{label}</h3><span className="market-row-count">{list.length} available</span></div><div className="market-horizontal" role="region" aria-label={`${label} listings`}>{list.map(item=><MarketplaceCard key={item.id} item={item} onOpen={onOpenAuth}/>)}</div></div>})}</div>:<div className="landing-no-results"><ShoppingBag size={20}/><b>No {filter==='all'?'marketplace items':MARKETPLACE_CATEGORIES.find(x=>x[0]===filter)?.[1].toLowerCase()} available right now.</b><span>Try another category.</span></div>}</section>}
+
+export default function MarketplaceLanding({ onOpenAuth }) {
+  const { items, loading, error, reload } = useMarketplaceItems(null);
+  const [category, setCategory] = useState('all');
+  const [query, setQuery] = useState('');
+  const grouped = useMemo(() => groupMarketplaceItems(items, category, query), [items, category, query]);
+  const counts = useMemo(() => {
+    const matches = groupMarketplaceItems(items, 'all', query);
+    return Object.fromEntries(MARKETPLACE_CATEGORIES.map(([key]) => [key, matches[key].length]));
+  }, [items, query]);
+  const visible = MARKETPLACE_CATEGORIES.filter(([key]) => grouped[key]?.length > 0);
+
+  return <section className="student-market" id="marketplace" aria-labelledby="student-market-title">
+    <header className="student-market-heading">
+      <div><h2 id="student-market-title">The student marketplace</h2><p>Rooms, furniture, stationery and second-hand essentials.</p></div>
+      <button className="outline-btn" onClick={onOpenAuth}>Sign in for details <ArrowRight size={16} aria-hidden="true"/></button>
+    </header>
+    <MarketplaceToolbar query={query} onQueryChange={setQuery} category={category} onCategoryChange={setCategory} counts={counts}/>
+    {loading ? <ListingSkeleton/> : error ? <div className="student-empty">
+      <p role="alert">We couldn’t load listings. Please try again.</p>
+      <button className="outline-btn" onClick={reload}>Retry</button>
+    </div> : visible.length ? visible.map(([key, label]) => <section className="student-category" key={key} aria-label={label}>
+      <h3>{label}</h3>
+      <div className="student-listing-grid">
+        {grouped[key].map(item => <MarketplaceCard key={item.id} item={item} onOpen={onOpenAuth}/>)}
+      </div>
+    </section>) : <div className="student-empty">
+      <ShoppingBag size={22} aria-hidden="true"/>
+      <p>{query || category !== 'all' ? 'No listings match your search.' : 'No published listings yet.'}</p>
+      {(query || category !== 'all') && <button className="outline-btn" onClick={() => { setQuery(''); setCategory('all'); }}>Clear filters</button>}
+    </div>}
+  </section>;
+}
