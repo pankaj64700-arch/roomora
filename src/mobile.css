@@ -7,8 +7,6 @@
   .dash-top-user { display: none; }
   .dash-hero { display: block; }
   .dash-hero h2 { font-size: 21px; }
-  .dash-action-row { margin-top: 14px; display: grid; grid-template-columns: 1fr; }
-  .dash-action-row > * { width: 100%; }
   .dash-primary { justify-content: center; min-height: 44px; }
 
   .role-grid { grid-template-columns: 1fr; gap: 0; }

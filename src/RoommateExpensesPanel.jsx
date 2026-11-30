@@ -214,7 +214,10 @@ export default function RoommateExpensesPanel({ user }) {
   const inviteUrl = details?.invite_token && new URL(`/?view=expenses#roommate-invite=${details.invite_token}`, window.location.origin).href;
 
   return <div className="finance-workspace">
-    {error && <p role="alert" className="finance-error">{error}</p>}
+    {error && <div className="finance-actions">
+      <p role="alert" className="finance-error">{error}</p>
+      {!rooms && <button type="button" disabled={busy} onClick={() => run(() => loadRooms(''))}>Retry</button>}
+    </div>}
     {notice && <p role="status">{notice}</p>}
     {invite && <section className="dash-panel finance-panel">
       <h2>Roommate invitation</h2>
