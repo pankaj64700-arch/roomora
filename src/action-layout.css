@@ -1,0 +1,130 @@
+:root {
+  --action-height: 44px;
+  --action-radius: 10px;
+}
+
+:is(.dash-action-row, .market-card-actions, .finance-actions, .workspace-head-actions, .hero-actions) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:is(.dash-action-row, .market-card-actions, .finance-actions:not(.finance-heading), .hero-actions) > :is(button, a) {
+  flex: 0 1 auto;
+  width: auto;
+}
+
+:is(.ui-btn, .dash-primary, .outline-btn, .auth-submit, .market-save, .market-filter-trigger,
+    .nav-cta, .search-btn, .install-app-btn, .phonepe-cancel-button,
+    .finance-actions > button, .finance-form button) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--action-height) !important;
+  border-radius: var(--action-radius) !important;
+  padding: 8px 12px !important;
+  font-size: .8125rem;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+:is(.ui-btn, .dash-primary, .outline-btn, .auth-submit, .market-save, .market-filter-trigger,
+    .nav-cta, .search-btn, .install-app-btn, .phonepe-cancel-button,
+    .finance-actions > button, .finance-form button) > svg { flex-shrink: 0; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.ui-btn, .dash-primary, .outline-btn, .auth-submit, .market-save, .market-filter-trigger,
+      .nav-cta, .search-btn, .install-app-btn, .phonepe-cancel-button,
+      .finance-actions > button, .finance-form button):hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 4px 12px #18352a24;
+  }
+}
+
+.market-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.market-tools .ui-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.market-tools .ui-search > svg {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+.market-tools .ui-search-clear {
+  position: absolute;
+  right: 2px;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--action-radius);
+  background: transparent;
+}
+.market-tools .ui-search > input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--action-height);
+  padding: 8px 43px 8px 38px;
+  border-radius: var(--action-radius);
+  font-size: 16px;
+}
+.market-tools .market-filters {
+  position: relative;
+  top: auto;
+  z-index: 9;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+.market-tools .market-filter-trigger { max-width: 42vw; }
+.market-filter-trigger span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.market-tools .market-filter-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 170px;
+  max-width: calc(100vw - 32px);
+}
+
+@media (max-width: 800px) {
+  :is(.dash-action-row, .market-card-actions) > :is(button, a) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .finance-actions:not(.finance-heading) > button {
+    flex: 1 1 88px;
+    min-width: 0;
+  }
+  .market-card-actions button { padding-inline: 4px !important; }
+  .market-card-actions button svg { width: 13px; }
+}
+
+.market-tools .market-filter-menu { padding: 4px; }
+.market-tools .market-filter-menu button {
+  display: block;
+  width: 100%;
+  min-height: var(--action-height);
+  border-radius: var(--action-radius);
+  text-align: start;
+  font-size: .8125rem;
+}

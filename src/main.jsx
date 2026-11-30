@@ -14,6 +14,7 @@ import './mobile-commerce.css';
 import './usability-fixes.css';
 import './glassmorphism.css';
 import './dialog-layout.css';
+import './action-layout.css';
 
 const roleOptions = [
   { key: 'tenant', label: 'Tenant', note: 'Find rooms and sell used belongings when moving.' },
@@ -94,7 +95,7 @@ function App() {
   }, [sessionUser?.id]);
   useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; if (!heroRef.current) return; animate(heroRef.current.querySelectorAll('[data-animate]'), { opacity: [0, 1], translateY: [18, 0], delay: stagger(90), duration: 650, ease: 'out(3)' }); }, []);
   const openAuth = () => { setMenuOpen(false); setAuthOpen(true); }, signOut = async () => { if (supabase) await supabase.auth.signOut(); setSessionUser(null); setProfile(null); };
-  if (routePath === '/thank-you' || routePath === '/success') return <RoomoraStatusPage kind="success"/>; if (routePath === '/error') return <RoomoraStatusPage kind="error"/>; if (routePath === '/404' || routePath === '/not-found') return <RoomoraStatusPage kind="404"/>; if (routePath !== '/' && routePath !== '/index.html' && routePath !== '/auth/callback' && routePath !== '/email-verified') return <RoomoraStatusPage kind="404"/>; if (sessionUser && profile?.id === sessionUser.id) return <Dashboard user={sessionUser} profile={profile} onSignOut={signOut}/>
+  if (routePath === '/thank-you' || routePath === '/success') return <RoomoraStatusPage kind="success"/>; if (routePath === '/error') return <RoomoraStatusPage kind="error"/>; if (routePath === '/404' || routePath === '/not-found') return <RoomoraStatusPage kind="404"/>; if (routePath !== '/' && routePath !== '/index.html' && routePath !== '/auth/callback' && routePath !== '/email-verified') return <RoomoraStatusPage kind="404"/>; if (sessionUser && profile?.id === sessionUser.id) return <Dashboard user={sessionUser} profile={profile} onSignOut={signOut} onProfileUpdated={setProfile}/>
   return <div className="app"><RoomoraToastHost/><header className="topbar"><a className="brand" href="#top"><span className="brand-mark">R</span><span>Room<span className="brand-accent">Ora</span></span></a><nav className={menuOpen ? 'nav open' : 'nav'}><a href="#marketplace" onClick={() => setMenuOpen(false)}>Marketplace</a><a href="#how" onClick={() => setMenuOpen(false)}>How it works</a><button className="nav-login" onClick={() => { setMenuOpen(false); setTrustPage('about'); }}>About</button>{sessionUser ? <><span className="signed-user"><UserRound size={15}/>{profile?.display_name || sessionUser.email}</span><button className="nav-login" onClick={signOut}><LogOut size={15}/> Sign out</button></> : <><button className="nav-login" onClick={openAuth}>Sign in</button><button className="nav-cta install-nav-cta" onClick={installApp}><Download size={15}/> Install app</button><button className="nav-cta" onClick={openAuth}>Get started</button></>}</nav><button className="menu-btn" aria-label="Toggle menu" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <X/> : <Menu/>}</button></header>
     <main id="top">{roommateInvite && <section className="feature-band">
       <div><h2>Roommate expense invitation</h2><p>{sessionUser ? 'Opening your RoomOra dashboard…' : 'Sign in to accept your roommate’s invitation.'}</p></div>
