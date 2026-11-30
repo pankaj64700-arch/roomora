@@ -5,6 +5,10 @@ import {formatMarketplacePrice,categoryLabel} from './marketplace';
 
 export default function MarketplaceCard({item,onOpen,onSave,saved=false,owner=false,onEdit,onDelete}) {
  const open=()=>onOpen?.(item);
+ const published = item.published_at && new Date(item.published_at);
+ const publishedLabel = published && !Number.isNaN(published.getTime())
+   ? new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).format(published)
+   : null;
  return <article className="market-image-card ui-interactive">
   <button type="button" className="market-card-open" onClick={open} aria-label={`View details for ${item.title}`}>
    <div className="market-image-card-media">
@@ -15,6 +19,7 @@ export default function MarketplaceCard({item,onOpen,onSave,saved=false,owner=fa
     <strong>{item.title}</strong>
     <span>{formatMarketplacePrice(item.price)}</span>
     {(item.locality||item.city)&&<small><MapPin size={11}/>{[item.locality,item.city].filter(Boolean).join(', ')}</small>}
+    {publishedLabel&&<time dateTime={item.published_at}>Posted {publishedLabel}</time>}
    </div>
   </button>
   {(onSave||owner)&&<div className="market-card-actions">
