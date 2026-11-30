@@ -106,12 +106,12 @@ function App() {
           <h1 data-animate>Find your next room.<br/><em>Make it yours.</em></h1>
           <p data-animate>Find a place near campus and buy or sell the things you need for student life.</p>
           <div className="hero-actions" data-animate>
-            <a className="nav-cta student-browse" href="#marketplace">Browse marketplace <ArrowRight size={17} aria-hidden="true"/></a>
-            {!isInstalled && <button className="install-app-btn" onClick={installApp}><Download size={16} aria-hidden="true"/> Install RoomOra</button>}
+            <a className="nav-cta student-browse" href="#marketplace">Browse listings <ArrowRight size={17} aria-hidden="true"/></a>
+            {!isInstalled && <button className="install-app-btn" onClick={installApp}><Download size={16} aria-hidden="true"/> Install app</button>}
           </div>
         </div>
         <div className="student-hero-photo" aria-hidden="true" data-animate>
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=82" alt="" fetchPriority="high" width="1100" height="730"/>
+          <img src="/student-room.webp" alt="" fetchPriority="high" width="960" height="720"/>
         </div>
       </section>
       <MarketplaceLanding onOpenAuth={openAuth}/>

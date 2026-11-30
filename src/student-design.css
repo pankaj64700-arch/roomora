@@ -133,3 +133,19 @@ button:focus-visible, a:focus-visible { outline: 3px solid #93600a; outline-offs
     transform: translateY(1px);
   }
 }
+
+.student-hero .hero-actions { justify-content: flex-start; }
+.student-hero .nav-cta.student-browse { background: #ffce82 !important; color: #172520 !important; }
+.listing-image-missing {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  color: var(--student-muted);
+  font-size: .75rem;
+}
+@media (min-width: 681px) {
+  .topbar > .menu-btn { display: none; }
+}
