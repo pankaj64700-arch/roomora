@@ -1,3 +1,4 @@
+import Button from './components/ui/Button';
 import React, { useEffect, useRef, useState } from 'react';
 import { supabase } from './lib/supabase';
 import { expenseStatus, getRoommateInvite, summarizeExpenses } from './lib/roommateExpenses';
@@ -216,28 +217,28 @@ export default function RoommateExpensesPanel({ user }) {
   return <div className="finance-workspace">
     {error && <div className="finance-actions">
       <p role="alert" className="finance-error">{error}</p>
-      {!rooms && <button type="button" disabled={busy} onClick={() => run(() => loadRooms(''))}>Retry</button>}
+      {!rooms && <Button variant="secondary" type="button" disabled={busy} onClick={() => run(() => loadRooms(''))}>Retry</Button>}
     </div>}
     {notice && <p role="status">{notice}</p>}
     {invite && <section className="dash-panel finance-panel">
       <h2>Roommate invitation</h2>
       <p>You’ll join using your signed-in RoomOra account.</p>
       <div className="finance-actions">
-        <button type="button" disabled={busy} onClick={() => run(async () => {
+        <Button variant="primary" type="button" disabled={busy} onClick={() => run(async () => {
           const id = await rpc('finance_join_room', { p_token: invite });
           await loadRooms(id);
           clearInvite();
           setNotice('You joined the room.');
-        })}>Join room</button>
-        <button type="button" disabled={busy} onClick={clearInvite}>Dismiss invitation</button>
+        })}>Join room</Button>
+        <Button variant="secondary" type="button" disabled={busy} onClick={clearInvite}>Dismiss invitation</Button>
       </div>
     </section>}
     {details && <>
       {!closed && <section className="dash-panel finance-panel">
         <div className="finance-actions finance-heading">
           <h2>Record an expense</h2>
-          {!showExpenseForm && activeMembers.length >= 2 && <button type="button" disabled={busy}
-            aria-expanded={false} onClick={() => setShowExpenseForm(true)}>Record expense</button>}
+          {!showExpenseForm && activeMembers.length >= 2 && <Button variant="primary" type="button" disabled={busy}
+            aria-expanded={false} onClick={() => setShowExpenseForm(true)}>Record expense</Button>}
         </div>
         {activeMembers.length < 2 && <p>At least one other roommate must join before you can record shared expenses.</p>}
         {showExpenseForm && activeMembers.length >= 2 &&
@@ -248,11 +249,11 @@ export default function RoommateExpensesPanel({ user }) {
               <label>Remark<input name="remark" placeholder="e.g. Groceries for the flat" maxLength={240} required/></label>
               <label>Receipt (optional, up to 10 MB)<input name="receipt" type="file" accept={receiptTypes.join(',')}/></label>
               <div className="finance-actions">
-                <button>Submit for approval</button>
-                <button type="button" className="finance-secondary" onClick={() => {
+                <Button variant="primary" type="submit">Submit for approval</Button>
+                <Button variant="secondary" type="button" className="finance-secondary" onClick={() => {
                   pendingExpense.current = null;
                   setShowExpenseForm(false);
-                }}>Cancel</button>
+                }}>Cancel</Button>
               </div>
             </fieldset>
           </form>}
@@ -269,10 +270,10 @@ export default function RoommateExpensesPanel({ user }) {
             {details.previous_month && <option value={details.previous_month}>{formatMonth(details.previous_month)} (closed)</option>}
           </select>
         </label>
-        {inviteUrl && !closed && <div className="finance-actions"><button type="button" className="finance-danger"
-          disabled={busy} onClick={endMonth}>End month</button></div>}
+        {inviteUrl && !closed && <div className="finance-actions"><Button variant="danger" type="button" className="finance-danger"
+          disabled={busy} onClick={endMonth}>End month</Button></div>}
         {closed && <>
-          <div className="finance-actions"><button type="button" disabled={busy} onClick={() => run(async () => {
+          <div className="finance-actions"><Button variant="secondary" type="button" disabled={busy} onClick={() => run(async () => {
             const requested = details.month;
             const latest = await loadRooms(roomId, requested);
             if (latest?.month !== requested || (!latest.closed && latest.month === latest.current_month)) {
@@ -280,7 +281,7 @@ export default function RoommateExpensesPanel({ user }) {
             }
             const { downloadRoommateReport } = await import('./lib/roommateReport');
             downloadRoommateReport(rooms.find(room => room.id === roomId), latest);
-          })}>Download monthly PDF</button></div>
+          })}>Download monthly PDF</Button></div>
         </>}
         <p>Approved total <strong>{formatMoney(summary.total)}</strong></p>
         <div className="finance-table">
@@ -297,10 +298,10 @@ export default function RoommateExpensesPanel({ user }) {
       <section className="dash-panel finance-panel">
         <div className="finance-actions finance-heading">
           <h2>{closed || showHistory ? 'Expense history' : 'Pending expenses'}</h2>
-          <button type="button" aria-expanded={showHistory} aria-controls="finance-expense-list"
+          <Button variant="secondary" type="button" aria-expanded={showHistory} aria-controls="finance-expense-list"
             onClick={() => { setShowHistory(value => !value); setReceipt(null); }}>
             {showHistory ? 'Hide history' : 'History'}
-          </button>
+          </Button>
         </div>
         <div id="finance-expense-list" className="finance-expense-list">
         {visibleExpenses.length === 0 && (showHistory || !closed) &&
@@ -317,19 +318,19 @@ export default function RoommateExpensesPanel({ user }) {
             <p>{dateLabel.format(new Date(expense.spent_on))} · {names.get(expense.payer_id)} · <strong>{status}</strong></p>
             {!closed && status === 'Pending' && <p>Awaiting approval from {waiting.join(', ')}</p>}
             <div className="finance-actions">
-              {expense.receipt_path && <button type="button" disabled={busy} onClick={() => viewReceipt(expense.receipt_path)}>View receipt</button>}
+              {expense.receipt_path && <Button variant="secondary" type="button" disabled={busy} onClick={() => viewReceipt(expense.receipt_path)}>View receipt</Button>}
               {canReview && [true, false].map(approve =>
-                <button key={String(approve)} type="button" disabled={busy} onClick={() => run(async () => {
+                <Button variant={approve ? 'primary' : 'danger'} key={String(approve)} type="button" disabled={busy} onClick={() => run(async () => {
                   await rpc('finance_vote', { p_expense: expense.id, p_approve: approve });
                   await loadRooms(roomId);
                   setNotice(approve ? 'Your approval was recorded.' : 'Expense declined.');
-                })}>{approve ? 'Approve' : 'Decline'}</button>)}
+                })}>{approve ? 'Approve' : 'Decline'}</Button>)}
             </div>
             {receipt && receipt.path === expense.receipt_path && <div className="finance-receipt">
               {receipt.type.startsWith('image/') && <img src={receipt.url} alt="Expense receipt"/>}
               {receipt.type.startsWith('video/') && <video src={receipt.url} controls aria-label="Expense receipt"/>}
-              <a href={receipt.url} download={`expense-receipt.${receiptExtensions[receipt.type] || 'bin'}`}>Download receipt</a>
-              <button type="button" onClick={() => setReceipt(null)}>Close receipt</button>
+              <Button variant="secondary" href={receipt.url} download={`expense-receipt.${receiptExtensions[receipt.type] || 'bin'}`}>Download receipt</Button>
+              <Button variant="secondary" type="button" onClick={() => setReceipt(null)}>Close receipt</Button>
             </div>}
           </article>;
         })}
@@ -351,39 +352,39 @@ export default function RoommateExpensesPanel({ user }) {
       {!rooms && !error && <p role="status">Loading your rooms…</p>}
       <form className="finance-form" onSubmit={createRoom}>
         <label>New room name<input name="name" placeholder="e.g. Hostel Room 204" required maxLength={80}/></label>
-        <button disabled={busy}>Create room</button>
+        <Button variant="primary" type="submit" disabled={busy}>Create room</Button>
       </form>
     </section>
     {details && (
       <section className="dash-panel finance-panel">
         <div className="finance-actions finance-heading">
           <h2>{rooms.find(room => room.id === roomId)?.name}</h2>
-          <button type="button" disabled={busy} onClick={() => run(() => loadRooms(roomId, details.month))}>Refresh room</button>
+          <Button variant="secondary" type="button" disabled={busy} onClick={() => run(() => loadRooms(roomId, details.month))}>Refresh room</Button>
         </div>
         <ul className="finance-members" aria-label="Roommates">
           {activeMembers.map(member => <li key={member.id}>
             <span>{names.get(member.id)}</span>
-            {inviteUrl && member.id !== user.id && <button type="button" className="finance-danger" disabled={busy}
-              aria-label={`Remove ${member.name}`} onClick={() => removeRoommate(member)}>Remove</button>}
+            {inviteUrl && member.id !== user.id && <Button variant="danger" type="button" className="finance-danger" disabled={busy}
+              aria-label={`Remove ${member.name}`} onClick={() => removeRoommate(member)}>Remove</Button>}
           </li>)}
         </ul>
         {inviteUrl && <>
           <label>Room invitation link<input value={inviteUrl} readOnly onFocus={event => event.target.select()}/></label>
           <div className="finance-actions">
-            <button type="button" disabled={busy} onClick={() => run(async () => {
+            <Button variant="secondary" type="button" disabled={busy} onClick={() => run(async () => {
               await navigator.clipboard.writeText(inviteUrl);
               setNotice('Invite link copied.');
-            })}>Copy invite link</button>
-            <button type="button" disabled={busy} onClick={() => run(async () => {
+            })}>Copy invite link</Button>
+            <Button variant="primary" type="button" disabled={busy} onClick={() => run(async () => {
               await rpc('finance_rotate_invite', { p_room: roomId });
               await loadRooms(roomId);
               setNotice('Invitation link replaced.');
-            })}>Replace invite link</button>
-            <button type="button" className="finance-danger" disabled={busy} onClick={deleteRoom}>Delete room</button>
+            })}>Replace invite link</Button>
+            <Button variant="danger" type="button" className="finance-danger" disabled={busy} onClick={deleteRoom}>Delete room</Button>
           </div>
         </>}
         {!inviteUrl && <div className="finance-actions">
-          <button type="button" className="finance-danger" disabled={busy} onClick={() => removeRoommate({ id: user.id })}>Leave room</button>
+          <Button variant="danger" type="button" className="finance-danger" disabled={busy} onClick={() => removeRoommate({ id: user.id })}>Leave room</Button>
         </div>}
       </section>
     )}

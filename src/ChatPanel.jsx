@@ -77,7 +77,7 @@ export default function ChatPanel({user}){
  };
 
  return <section className="dash-panel dash-reveal chat-panel">
-  <div className="dash-panel-head chat-panel-head"><div><span>ROOMORA CHAT</span><h3>Messages</h3></div><Button variant="secondary" size="sm" onClick={load} disabled={loading}><RefreshCw size={14}/> Refresh</Button></div>
+  <div className="dash-panel-head chat-panel-head"><div><span>ROOMORA CHAT</span><h3>Messages</h3></div><Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={14}/> Refresh</Button></div>
   <div className={'chat-layout '+(mobileThread?'show-thread':'')}>
    <aside className="chat-list">
     <div className="chat-list-search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search people or items…"/></div>

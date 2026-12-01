@@ -1,3 +1,4 @@
+import Button from './components/ui/Button';
 import DialogOverlay from './components/ui/DialogOverlay';
 import React from 'react';
 import { ArrowLeft, ShieldCheck, FileText, UserRound, Code2, Building2, LockKeyhole, Mail, MapPin } from 'lucide-react';
@@ -126,14 +127,14 @@ export default function TrustPage({ page, onClose }) {
   const Icon = page === 'terms' ? FileText : page === 'privacy' ? LockKeyhole : page === 'owner' ? Building2 : page === 'developer' ? Code2 : UserRound;
   return <DialogOverlay className="trust-page-backdrop" role="presentation" onMouseDown={e => e.target === e.currentTarget && onClose()}>
     <article className="trust-page" role="dialog" aria-modal="true" aria-labelledby="trust-page-title">
-      <header className="trust-page-top"><button className="trust-back" onClick={onClose}><ArrowLeft size={17}/> Back to RoomOra</button><span className="trust-page-version"><ShieldCheck size={14}/> Updated {UPDATED}</span></header>
+      <header className="trust-page-top"><Button variant="secondary" className="trust-back" onClick={onClose}><ArrowLeft size={17}/> Back to RoomOra</Button><span className="trust-page-version"><ShieldCheck size={14}/> Updated {UPDATED}</span></header>
       <div className={page === 'owner' || page === 'developer' ? 'trust-page-hero trust-profile-hero' : 'trust-page-hero'}><div className="trust-profile-copy"><div className="trust-page-icon"><Icon size={22}/></div><div className="trust-page-eyebrow">{data.eyebrow}</div><h1 id="trust-page-title">{data.title}</h1><p>{data.intro}</p>{(page === 'owner' || page === 'developer') && <div className="trust-contact-links"><a href="mailto:roomora1910@gmail.com"><Mail size={15}/> Company email</a><a href="mailto:pankaj64700@gmail.com"><Mail size={15}/> Personal email</a><span><MapPin size={15}/> Prayagraj, Uttar Pradesh, India</span></div>}{page === 'terms' && <span className="trust-version-tag">Terms version {VERSION}</span>}</div></div>
       <div className="trust-page-content">{data.content.map(([heading, body]) => <section className="trust-policy-section" key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
       {page === 'terms' && <p className="trust-legal-note"><strong>Important:</strong> This is a practical draft, not legal advice. It cannot guarantee protection from legal claims. Have a qualified lawyer review it against RoomOra’s real business model, data flows, and applicable law before launch.</p>}
       {page === 'owner' && <div className="trust-setup-note"><strong>Owner setup required before public launch</strong><p>Publish the verified legal owner/operator name and monitored support contact. Do not leave identity or grievance-contact information unconfigured.</p></div>}
       {page === 'developer' && <div className="trust-setup-note"><strong>Developer details can be added</strong><p>Only publish a real name, approved profile link, and contact details after the developer confirms them.</p></div>}
       </div>
-      <footer className="trust-page-footer"><span>RoomOra · Clear listings. Informed choices.</span><button onClick={onClose}>Close page</button></footer>
+      <footer className="trust-page-footer"><span>RoomOra · Clear listings. Informed choices.</span><Button onClick={onClose}>Close page</Button></footer>
     </article>
   </DialogOverlay>;
 }
