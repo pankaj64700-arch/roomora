@@ -1,3 +1,4 @@
+import Button from '../ui/Button';
 import React from 'react';
 import {Bookmark,MapPin,Pencil,Trash2} from 'lucide-react';
 import MarketplaceImage from './MarketplaceImage';
@@ -23,9 +24,9 @@ export default function MarketplaceCard({item,onOpen,onSave,saved=false,owner=fa
    </div>
   </button>
   {(onSave||owner)&&<div className="market-card-actions">
-   {onSave&&<button type="button" className={`market-save ${saved?'saved':''}`} onClick={()=>onSave(item.id)}><Bookmark size={13}/>{saved?'Saved':'Save'}</button>}
-   {owner&&onEdit&&<button type="button" className="market-save" onClick={()=>onEdit(item)}><Pencil size={13}/>Edit</button>}
-   {owner&&onDelete&&<button type="button" className="market-save danger" onClick={()=>onDelete(item)}><Trash2 size={13}/>Delete</button>}
+   {onSave&&<Button variant="secondary" type="button" className={`market-save ${saved?'saved':''}`} onClick={()=>onSave(item.id)}><Bookmark size={13}/>{saved?'Saved':'Save'}</Button>}
+   {owner&&onEdit&&<Button variant="secondary" type="button" className="market-save" onClick={()=>onEdit(item)}><Pencil size={13}/>Edit</Button>}
+   {owner&&onDelete&&<Button variant="danger" type="button" className="market-save danger" onClick={()=>onDelete(item)}><Trash2 size={13}/>Delete</Button>}
   </div>}
  </article>;
 }

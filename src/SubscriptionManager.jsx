@@ -1,3 +1,4 @@
+import Button from './components/ui/Button';
 import React, { useState } from 'react';
 import { Save, Wallet } from 'lucide-react';
 import { supabase } from './lib/supabase';
@@ -52,9 +53,9 @@ export default function SubscriptionManager({ plans, onUpdated }) {
           <label className="form-label">Monthly price (₹)<input type="number" min="0" value={row.monthly_price} onChange={e => change(row.id, 'monthly_price', e.target.value)}/></label>
           <label className="form-label">Tokens / month<input type="number" min="0" value={row.token_allowance} onChange={e => change(row.id, 'token_allowance', e.target.value)}/></label>
         </div>
-        <button className="dash-primary" disabled={Boolean(busy)} onClick={() => save(row)}>
+        <Button variant="primary" className="dash-primary" disabled={Boolean(busy)} onClick={() => save(row)}>
           <Save size={15}/>{busy === row.id ? 'Saving…' : 'Save plan'}
-        </button>
+        </Button>
       </article>;
     })}
   </div>;

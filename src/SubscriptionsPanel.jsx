@@ -81,7 +81,7 @@ export default function SubscriptionsPanel({plans=[],tokenBalance=0,onRefresh=()
    <div><span>YOUR SUBSCRIPTION</span><strong>{currentSubscription.subscription_plans?.name||'RoomOra monthly plan'}</strong>
    <small>Status: {currentSubscription.cancel_at_period_end?'AutoPay cancelled — access remains until period end':currentSubscription.status==='active'?'Active · Auto-renewal enabled':currentSubscription.status}</small>
    {currentSubscription.current_period_end&&<small>Current period ends {new Date(currentSubscription.current_period_end).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</small>}</div>
-   {['active','cancel_at_period_end','halted'].includes(currentSubscription.status)&&!currentSubscription.cancel_at_period_end&&<button type="button" className="phonepe-cancel-button" onClick={cancelAutoPay} disabled={cancelBusy}>{cancelBusy?'Cancelling…':'Cancel AutoPay'}</button>}
+   {['active','cancel_at_period_end','halted'].includes(currentSubscription.status)&&!currentSubscription.cancel_at_period_end&&<Button variant="danger" type="button" className="phonepe-cancel-button" onClick={cancelAutoPay} disabled={cancelBusy}>{cancelBusy?'Cancelling…':'Cancel AutoPay'}</Button>}
   </div>}
   <div className="phonepe-offer"><div><span>MONTHLY LAUNCH OFFER</span><strong>50 + 5 bonus tokens</strong><small>₹10 per month · 55 tokens total</small></div><b>₹10<span>/ month</span></b></div>
   {active.length?<div className="subscription-plan-grid">{active.map(plan=>{
