@@ -1,0 +1,11 @@
+.booking-form { margin-block: 1rem; }
+.booking-form h3:focus { outline-offset: 4px; }
+.booking-workspace > section + section { margin-top: 2rem; }
+.booking-record { padding-block: 1rem; border-bottom: 1px solid var(--student-line, #ddd); }
+.booking-record header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.booking-record :is(strong, dd) { overflow-wrap: anywhere; }
+.booking-record dl { margin-block: .75rem; }
+.booking-record dt { font-weight: 600; }
+.booking-record dd { margin: 0 0 .5rem; }
+.booking-status { text-transform: capitalize; }
+.booking-address { white-space: pre-wrap; }
