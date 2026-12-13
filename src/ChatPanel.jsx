@@ -7,10 +7,10 @@ const initials=name=>(name||'R').trim().split(/\s+/).slice(0,2).map(x=>x[0]).joi
 const formatTime=value=>value?new Date(value).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'';
 const formatDate=value=>value?new Date(value).toLocaleDateString('en-IN',{day:'2-digit',month:'short'}):'';
 
-export default function ChatPanel({user}){
+export default function ChatPanel({user,initialThread=null}){
  const [conversations,setConversations]=useState([]),[messages,setMessages]=useState([]),[profiles,setProfiles]=useState({}),[items,setItems]=useState({});
  const [loading,setLoading]=useState(true),[threadLoading,setThreadLoading]=useState(false),[error,setError]=useState(''),[query,setQuery]=useState('');
- const [selectedId,setSelectedId]=useState(null),[draft,setDraft]=useState(''),[sending,setSending]=useState(false),[mobileThread,setMobileThread]=useState(false);
+ const [selectedId,setSelectedId]=useState(initialThread),[draft,setDraft]=useState(''),[sending,setSending]=useState(false),[mobileThread,setMobileThread]=useState(false);
  const threadEndRef=useRef(null);
 
  const load=useCallback(async()=>{
@@ -35,7 +35,7 @@ export default function ChatPanel({user}){
   if(!conversationId)return;
   setThreadLoading(true);setError('');
   const {data,error:e}=await supabase.from('marketplace_messages').select('id,conversation_id,sender_id,body,created_at,read_at').eq('conversation_id',conversationId).order('created_at',{ascending:true});
-  if(e){setError(e.message);setMessages([])}else setMessages(data||[]);
+  if(e){setError(e.message);setMessages([]);setThreadLoading(false);return}else setMessages(data||[]);
   setThreadLoading(false);
   await supabase.rpc('mark_marketplace_conversation_read',{p_conversation_id:conversationId});
  },[]);

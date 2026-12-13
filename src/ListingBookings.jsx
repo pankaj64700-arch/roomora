@@ -55,14 +55,14 @@ export function BookingForm({ listing, profile, onClose }) {
         <input type="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} required minLength={7} maxLength={25}/>
       </label>
       {room ? <label className="form-label">Preferred move-in date
-        <input type="date" value={moveIn} onChange={e => setMoveIn(e.target.value)} required/>
+        <input type="date" min={new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date())} value={moveIn} onChange={e => setMoveIn(e.target.value)} required/>
       </label> : <label className="form-label">Delivery address
         <textarea autoComplete="street-address" placeholder="House or flat number, street, locality, city and PIN code"
           value={address} onChange={e => setAddress(e.target.value)} rows={3} required minLength={10} maxLength={500}/>
       </label>}
       {error && <p role="alert" className="auth-message">{error}</p>}
       <div className="dash-action-row">
-        <Button variant="primary" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send booking request'}</Button>
+        <Button variant="primary" type="submit" disabled={busy}>{busy ? 'Sending…' : room ? 'Send booking request' : 'Place order request'}</Button>
         <Button variant="secondary" onClick={onClose} disabled={busy}>Back</Button>
       </div>
     </form>}
