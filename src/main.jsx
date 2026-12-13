@@ -110,7 +110,7 @@ function App() {
           <h1 data-animate>Find your room.<br/><em>Settle in.</em></h1>
           <p data-animate>Explore rooms, furniture and everyday essentials near campus.</p>
           <form className="campus-search" role="search" onSubmit={e=>{e.preventDefault();document.getElementById('student-market-title')?.focus({preventScroll:true});document.getElementById('marketplace')?.scrollIntoView()}}>
-           <input aria-label="Search by item, area or city" placeholder="Try “desk” or “Lucknow”" value={search} onChange={e=>setSearch(e.target.value)}/>
+           <input aria-label="Search by item, area or city" placeholder="Item, area or city" value={search} onChange={e=>setSearch(e.target.value)}/>
            <button>Search <ArrowRight size={17}/></button>
           </form>
         </div>

@@ -112,3 +112,13 @@ body :is(.student-empty,.dash-empty){border:1px dashed #a2bbb5;border-radius:16p
  html{scroll-behavior:auto!important}
  body *,body *:before,body *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}
 }
+body .dialog-overlay .auth-modal .modal-close{z-index:10!important;box-shadow:0 2px 9px #092f3826}
+body .campus-preview>.listing-image-missing{height:160px;background:#eef5f3;border-radius:12px}
+body .campus-tools .ui-search input{border:0!important;box-shadow:none!important}
+body .market-gallery-main .listing-image-missing{width:100%!important}
+body .ro-order li:not(.done){color:#546568}
+body .ro-order li[aria-current]{color:#005549}
+@media(max-width:680px){
+ .campus-search input{padding:0 6px!important}
+ body .market-image-card .market-card-category{font-size:10px!important}
+}
