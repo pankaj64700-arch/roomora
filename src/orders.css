@@ -1,0 +1,10 @@
+.ro-order{border:1px solid #78909c55;border-radius:16px;padding:clamp(12px,3vw,22px);margin:16px 0;overflow-wrap:anywhere;min-width:0}
+.ro-order label{display:grid;gap:6px;margin:14px 0;font-weight:600}
+.ro-order input,.ro-order textarea{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid #89999d;border-radius:10px;font:inherit;background:white;color:#172535}
+.ro-order button{margin:6px 6px 6px 0}
+.ro-order ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.ro-order li{border-top:4px solid #89999d66;padding:8px 4px;font-size:13px;flex:1 1 90px}
+.ro-order .done{border-color:#139574}
+.ro-order [aria-current]{font-weight:800;background:#13957420}
+.ro-order p{white-space:pre-line}
+.ro-orders{display:block;min-width:0}
