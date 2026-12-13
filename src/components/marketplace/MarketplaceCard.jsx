@@ -11,7 +11,7 @@ export default function MarketplaceCard({item,onOpen,onSave,saved=false,owner=fa
    ? new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).format(published)
    : null;
  return <article className="market-image-card ui-interactive">
-  <button type="button" className="market-card-open" onClick={open} aria-label={`View details for ${item.title}`}>
+  <button type="button" className="market-card-open" onClick={owner?()=>onEdit?.(item):open} aria-label={`${owner?"Edit":"View details for"} ${item.title}`}>
    <div className="market-image-card-media">
     <MarketplaceImage item={item} alt={item.title}/>
     <span className="market-card-category">{categoryLabel(item.category)}</span>
@@ -24,7 +24,7 @@ export default function MarketplaceCard({item,onOpen,onSave,saved=false,owner=fa
    </div>
   </button>
   {(onSave||owner)&&<div className="market-card-actions">
-   {onSave&&<Button variant="secondary" type="button" className={`market-save ${saved?'saved':''}`} onClick={()=>onSave(item.id)}><Bookmark size={13}/>{saved?'Saved':'Save'}</Button>}
+   {onSave&&<Button variant="secondary" type="button" className={`market-save ${saved?'saved':''}`} aria-pressed={saved} onClick={()=>onSave(item.id)}><Bookmark size={16} fill={saved?"currentColor":"none"}/>{saved?'Saved':'Save'}</Button>}
    {owner&&onEdit&&<Button variant="secondary" type="button" className="market-save" onClick={()=>onEdit(item)}><Pencil size={13}/>Edit</Button>}
    {owner&&onDelete&&<Button variant="danger" type="button" className="market-save danger" onClick={()=>onDelete(item)}><Trash2 size={13}/>Delete</Button>}
   </div>}

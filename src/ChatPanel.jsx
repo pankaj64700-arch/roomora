@@ -91,14 +91,14 @@ export default function ChatPanel({user,initialThread=null}){
    <div className="chat-thread">
     {selected?<><div className="chat-thread-head"><button type="button" className="chat-back-mobile" onClick={()=>setMobileThread(false)} aria-label="Back to chats"><ArrowLeft size={18}/></button><span className="chat-avatar">{initials(other?.display_name)}</span><div className="chat-thread-person"><strong>{other?.display_name||'RoomOra user'}</strong><span>{selectedItem?.title||'Marketplace item'}{selectedItem?.locality?' · '+selectedItem.locality:''}</span></div><span className="chat-status">Chat</span></div>
       <div className="chat-item-strip">{selectedItem?.title||'Marketplace item'}{selectedItem?.price!=null?' · ₹'+Number(selectedItem.price).toLocaleString('en-IN'):''}</div>
-      <div className="chat-messages">
+      <div className="chat-messages" role="log" aria-label="Conversation">
        {threadLoading?<div className="chat-empty"><span>Loading messages…</span></div>:messages.length?messages.map(message=>{
         const mine=message.sender_id===user?.id;
         return <div key={message.id} className={'chat-message-row '+(mine?'mine':'theirs')}><div className={'chat-bubble '+(mine?'outgoing':'incoming')}><p>{message.body}</p><span className="chat-meta">{formatTime(message.created_at)} {mine&&(message.read_at?<CheckCheck size={13}/>:<Check size={13}/>)}</span></div></div>;
        }):<div className="chat-empty"><MessageCircle size={24}/><b>Start chatting</b><span>Send a message to {other?.display_name||'this user'}.</span></div>}
        <div ref={threadEndRef}/>
       </div>
-      <form className="chat-composer" onSubmit={send}><input value={draft} onChange={e=>setDraft(e.target.value)} maxLength={2000} placeholder="Type a message…" disabled={sending}/><button type="submit" disabled={!draft.trim()||sending} aria-label="Send message"><Send size={17}/></button></form>
+      <form className="chat-composer" onSubmit={send}><input aria-label="Message" value={draft} onChange={e=>setDraft(e.target.value)} maxLength={2000} placeholder="Type a message…" disabled={sending}/><button type="submit" disabled={!draft.trim()||sending} aria-label="Send message"><Send size={17}/></button></form>
     </>:<div className="chat-empty chat-empty-main"><MessageCircle size={30}/><b>Select a chat</b><span>Your conversations show the person, listing and full message history.</span></div>}
    </div>
   </div>

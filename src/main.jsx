@@ -18,6 +18,7 @@ import './dialog-layout.css';
 import './action-layout.css';
 import './student-design.css';
 import './button.css';
+import './campus.css';
 
 const roleOptions = [
   { key: 'tenant', label: 'Tenant', note: 'Find rooms and sell used belongings when moving.' },
@@ -77,7 +78,7 @@ function RoomoraStatusPage({kind='404'}) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false), [authOpen, setAuthOpen] = useState(false), [sessionUser, setSessionUser] = useState(null), [profile, setProfile] = useState(null), [trustPage, setTrustPage] = useState(null), [installPrompt, setInstallPrompt] = useState(null), [installHelpOpen, setInstallHelpOpen] = useState(false), [isInstalled, setIsInstalled] = useState(() => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
   const roommateInvite = getRoommateInvite();
-  const heroRef = useRef(null); const routePath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const [search,setSearch]=useState(""); const heroRef = useRef(null); const routePath = window.location.pathname.replace(/\/+$/, '') || '/';
   useEffect(() => { if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(error => console.error('RoomOra service worker registration failed:', error)); }, []);
   useEffect(() => { const onBeforeInstall = event => { event.preventDefault(); setInstallPrompt(event); }; const onInstalled = () => { setIsInstalled(true); setInstallPrompt(null); setInstallHelpOpen(false); }; window.addEventListener('beforeinstallprompt', onBeforeInstall); window.addEventListener('appinstalled', onInstalled); return () => { window.removeEventListener('beforeinstallprompt', onBeforeInstall); window.removeEventListener('appinstalled', onInstalled); }; }, []);
   const installApp = async () => { if (isInstalled) return; if (installPrompt) { const promptEvent = installPrompt; setInstallPrompt(null); await promptEvent.prompt(); return; } setInstallHelpOpen(true); };
@@ -99,28 +100,29 @@ function App() {
   useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; if (!heroRef.current) return; animate(heroRef.current.querySelectorAll('[data-animate]'), { opacity: [0, 1], translateY: [18, 0], delay: stagger(90), duration: 650, ease: 'out(3)' }); }, []);
   const openAuth = () => { setMenuOpen(false); setAuthOpen(true); }, signOut = async () => { if (supabase) await supabase.auth.signOut(); setSessionUser(null); setProfile(null); };
   if (routePath === '/thank-you' || routePath === '/success') return <RoomoraStatusPage kind="success"/>; if (routePath === '/error') return <RoomoraStatusPage kind="error"/>; if (routePath === '/404' || routePath === '/not-found') return <RoomoraStatusPage kind="404"/>; if (routePath !== '/' && routePath !== '/index.html' && routePath !== '/auth/callback' && routePath !== '/email-verified') return <RoomoraStatusPage kind="404"/>; if (sessionUser && profile?.id === sessionUser.id) return <Dashboard user={sessionUser} profile={profile} onSignOut={signOut} onProfileUpdated={setProfile}/>
-  return <div className="app"><RoomoraToastHost/><header className="topbar"><a className="brand" href="#top"><span className="brand-mark">R</span><span>Room<span className="brand-accent">Ora</span></span></a><nav className={menuOpen ? 'nav open' : 'nav'}><a href="#marketplace" onClick={() => setMenuOpen(false)}>Marketplace</a><a href="#how" onClick={() => setMenuOpen(false)}>How it works</a><Button variant="secondary" className="nav-login" onClick={() => { setMenuOpen(false); setTrustPage('about'); }}>About</Button>{sessionUser ? <><span className="signed-user"><UserRound size={15}/>{profile?.display_name || sessionUser.email}</span><Button variant="secondary" className="nav-login" onClick={signOut}><LogOut size={15}/> Sign out</Button></> : <><Button variant="secondary" className="nav-login" onClick={openAuth}>Sign in</Button><Button variant="primary" className="nav-cta install-nav-cta" onClick={installApp}><Download size={15}/> Install app</Button><Button variant="primary" className="nav-cta" onClick={openAuth}>Get started</Button></>}</nav><button className="menu-btn" aria-label="Toggle menu" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <X/> : <Menu/>}</button></header>
+  return <div className="app"><RoomoraToastHost/><header className="topbar"><a className="brand" href="#top"><span className="brand-mark">R</span><span>Room<span className="brand-accent">Ora</span></span></a><nav className={menuOpen ? 'nav open' : 'nav'}><a href="#marketplace" onClick={() => setMenuOpen(false)}>Marketplace</a><a href="#how" onClick={() => setMenuOpen(false)}>How it works</a><Button variant="secondary" className="nav-login" onClick={() => { setMenuOpen(false); setTrustPage('about'); }}>About</Button>{sessionUser ? <><span className="signed-user"><UserRound size={15}/>{profile?.display_name || sessionUser.email}</span><Button variant="secondary" className="nav-login" onClick={signOut}><LogOut size={15}/> Sign out</Button></> : <><Button variant="secondary" className="nav-login" onClick={openAuth}>Sign in</Button>{!isInstalled&&<Button variant="primary" className="nav-cta install-nav-cta" onClick={installApp}><Download size={15}/> Install app</Button>}<Button variant="primary" className="nav-cta" onClick={openAuth}>Get started</Button></>}</nav><button className="menu-btn" aria-expanded={menuOpen} aria-label="Toggle menu" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <X/> : <Menu/>}</button></header>
     <main id="top">{roommateInvite && <section className="feature-band">
       <div><h2>Roommate expense invitation</h2><p>{sessionUser ? 'Opening your RoomOra dashboard…' : 'Sign in to accept your roommate’s invitation.'}</p></div>
       {!sessionUser && <Button variant="primary" className="nav-cta" onClick={openAuth}>Sign in to join</Button>}
     </section>}<section className="student-hero" ref={heroRef}>
         <div className="student-hero-copy">
-          <h1 data-animate>Find your next room.<br/><em>Make it yours.</em></h1>
-          <p data-animate>Find a place near campus and buy or sell the things you need for student life.</p>
-          <div className="hero-actions" data-animate>
-            <Button variant="accent" className="student-browse" href="#marketplace">Browse listings <ArrowRight size={17} aria-hidden="true"/></Button>
-            {!isInstalled && <Button variant="inverse" className="install-app-btn" onClick={installApp}><Download size={16} aria-hidden="true"/> Install app</Button>}
-          </div>
+          <span className="campus-tag">Student marketplace</span>
+          <h1 data-animate>Find your room.<br/><em>Settle in.</em></h1>
+          <p data-animate>Explore rooms, furniture and everyday essentials near campus.</p>
+          <form className="campus-search" role="search" onSubmit={e=>{e.preventDefault();document.getElementById('student-market-title')?.focus({preventScroll:true});document.getElementById('marketplace')?.scrollIntoView()}}>
+           <input aria-label="Search by item, area or city" placeholder="Try “desk” or “Lucknow”" value={search} onChange={e=>setSearch(e.target.value)}/>
+           <button>Search <ArrowRight size={17}/></button>
+          </form>
         </div>
         <div className="student-hero-photo" aria-hidden="true" data-animate>
           <img src="/student-room.webp" alt="" fetchPriority="high" width="960" height="720"/>
         </div>
       </section>
-      <MarketplaceLanding onOpenAuth={openAuth}/>
+      <MarketplaceLanding query={search} setQuery={setSearch} onOpenAuth={openAuth}/>
       <section className="student-how" id="how">
         <h2>How RoomOra works</h2>
         <div><h3>Find something nearby</h3><p>Search by locality or city to browse rooms and essentials close to you.</p></div>
-        <div><h3>Talk to the publisher</h3><p>Sign in to ask about a listing or save it for later.</p></div>
+        <div><h3>Enquire or order</h3><p>Chat about rooms and used items, or order a product and track delivery.</p></div>
         <div><h3>Post your own listing</h3><p>Share a room or sell the things you no longer need.</p></div>
       </section></main><footer className="site-footer"><div className="brand"><span className="brand-mark">R</span><span>Room<span className="brand-accent">Ora</span></span></div><nav className="site-footer-links" aria-label="Company and legal"><button onClick={() => setTrustPage('about')}>About RoomOra</button><button onClick={() => setTrustPage('owner')}>Owner &amp; responsibility</button><button onClick={() => setTrustPage('developer')}>Developer</button><button onClick={() => setTrustPage('terms')}>Terms &amp; Conditions</button><button onClick={() => setTrustPage('privacy')}>Privacy notice</button></nav><span>© 2026 RoomOra</span></footer><AuthModal open={authOpen} policyOpen={Boolean(trustPage)} onClose={() => setAuthOpen(false)} onSignedIn={setSessionUser} onOpenPolicy={setTrustPage}/>{installHelpOpen && <DialogOverlay role="presentation" onMouseDown={e => e.target === e.currentTarget && setInstallHelpOpen(false)}><section className="auth-modal install-help-modal" role="dialog" aria-modal="true" aria-labelledby="install-help-title"><Button variant="secondary" iconOnly className="modal-close" onClick={() => setInstallHelpOpen(false)} aria-label="Close installation help"><X size={19}/></Button><div className="eyebrow"><Download size={14}/> INSTALL ROOMORA</div><h2 id="install-help-title">Add RoomOra to your device</h2><p className="modal-copy">Your browser does not offer a direct install prompt right now. You can still add RoomOra to your home screen:</p><ul className="install-help-list"><li><b>Android (Chrome):</b> open the ⋮ menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li><b>iPhone/iPad (Safari):</b> tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li><b>Computer (Chrome/Edge):</b> look for the install icon in the address bar, or open the browser menu and choose <b>Install RoomOra</b>.</li></ul><Button variant="primary" className="auth-submit" onClick={() => setInstallHelpOpen(false)}>Got it</Button></section></DialogOverlay>}{trustPage && <TrustPage page={trustPage} onClose={() => setTrustPage(null)}/>}</div>;
 }

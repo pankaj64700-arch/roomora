@@ -1,0 +1,114 @@
+:root{
+ --student-paper:#f5f8f7;--student-pine:#00685e;--student-ink:#122e33;--student-muted:#506568;--student-line:#d6e3e1;
+ --ro-primary:#00685e;--ro-line:#d6e3e1;--deep:#092f38;--mint:#daf5e9;--warm:#ffcf78;--action-height:44px;
+ --glass-shadow:0 5px 22px #103b4210;--glass-blur:0px
+}
+body,button,input,select,textarea{font-family:Inter,system-ui,sans-serif}
+body :is(button,a,input,textarea,select):focus-visible{outline:3px solid #b75807!important;outline-offset:3px}
+body :is(.topbar,.dash-top,.mobile-bottom-nav){background:white!important;box-shadow:0 1px 0 #183d4217!important;backdrop-filter:none!important}
+body .brand-mark{background:var(--deep)!important;color:var(--warm)!important;border-radius:13px 13px 13px 3px!important}
+body .ui-btn[data-roomora-button]{border-radius:12px!important;font-weight:650;letter-spacing:normal}
+body .ui-btn.ui-btn-secondary{--button-bg:white;--button-line:var(--student-line);--button-text:var(--deep)}
+body .ui-btn.ui-btn-primary{--button-bg:var(--student-pine);--button-text:white}
+body .student-hero{background:var(--deep)!important;margin-block:24px 38px;grid-template-columns:1.08fr 1fr;border-radius:26px;isolation:isolate}
+body .student-hero-copy{padding:clamp(24px,4vw,56px);min-width:0}
+body .student-hero h1{color:white!important;line-height:1.04;letter-spacing:-.055em;font-size:clamp(36px,4.7vw,70px);margin-top:18px}
+body .student-hero h1 em{color:var(--warm);font-family:Georgia,serif}
+body .student-hero p{color:#dcf0ee!important;max-width:38ch;font-size:1rem}
+.campus-tag,.dashboard-shell .dash-kicker{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.14em}
+.campus-tag{color:#a7ebd6;display:flex;align-items:center;gap:10px}
+.campus-tag:before{content:"";width:25px;height:2px;background:var(--warm)}
+.campus-search{display:flex;align-items:center;background:white;border-radius:15px;padding:6px;max-width:490px}
+.campus-search input,.campus-tools .ui-search input{flex:1;width:0!important;min-width:0;height:44px;border:none!important;background:transparent!important;color:#143036!important;padding:0 10px!important;font-size:16px;box-shadow:none!important}
+.campus-search button,.campus-tools button,.campus-shortcuts button,.campus-tools select{display:inline-flex;justify-content:center;align-items:center;gap:7px;border-radius:11px;padding:0 14px;min-height:44px;color:var(--deep);font-size:14px;font-weight:650;background:white;border:1px solid var(--student-line);cursor:pointer}
+.campus-search button{background:var(--warm);border:0}
+.campus-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:18px 0 26px;min-width:0}
+.campus-tools .ui-search{display:flex!important;align-items:center;width:100%!important;min-width:0;height:50px;box-sizing:border-box;padding:0 12px;background:white!important;border:1px solid #adc3c1!important;border-radius:13px!important;color:#456166}
+.campus-tools .ui-search>svg{position:static!important;transform:none!important}
+.campus-tools [role=group]{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.campus-tools button[aria-pressed=true],.campus-shortcuts button:first-child{background:var(--deep);border-color:var(--deep);color:white}
+.campus-tools button[aria-pressed=false]:hover{background:var(--mint)}
+body :is(.student-listing-grid,.marketplace-panel .market-horizontal,.marketplace-owner-grid,.saved-marketplace-grid){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important;align-items:stretch}
+body .market-image-card.market-image-card{display:flex!important;flex-direction:column;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;background:white!important;border:1px solid var(--student-line)!important;border-radius:18px!important;overflow:hidden;box-shadow:0 4px 12px #08352d08!important}
+body .market-image-card .market-card-open{display:flex!important;flex-direction:column;align-items:stretch;text-align:left;width:100%;height:auto!important;flex:1;padding:0!important;min-width:0}
+body .market-image-card .market-image-card-media{width:100%;aspect-ratio:1.47;overflow:hidden;background:#e1efec}
+body .market-image-card .market-card-category{background:#092f38ee!important;color:white!important;white-space:normal;line-height:1.25;max-width:90%;border-radius:7px}
+body .market-image-card .market-image-card-info{display:flex!important;flex-direction:column;align-items:flex-start;gap:5px;padding:14px!important;white-space:normal;height:auto!important;overflow-wrap:anywhere}
+body .market-image-card-info>span{order:-1;font-size:1.13rem!important;color:var(--student-pine)!important}
+body .market-image-card-info strong{font-size:15px!important;line-height:1.35;white-space:normal!important;word-break:break-word}
+body .market-image-card .market-card-actions{display:flex!important;gap:6px;flex-wrap:wrap;padding:0 10px 10px!important;margin-top:auto}
+body .market-card-actions .ui-btn{flex:1;min-width:0}
+body .market-save.saved{--button-bg:var(--mint);--button-text:#005446}
+.student-how>div{background:white;padding:20px;border-radius:18px;border:1px solid var(--student-line)}
+.student-how{counter-reset:how}
+.student-how>div:before{counter-increment:how;content:"0" counter(how);color:var(--student-pine);font-weight:800}
+body .site-footer{border-top:1px solid var(--student-line)}
+body .dashboard-shell .dash-sidebar{background:var(--deep)!important;color:white!important;border:0!important}
+.dash-sidebar :is(.dash-brand,.dash-brand span,.dash-profile b,.dash-profile span,.dash-nav button,.dash-policy-links button,.dash-policy-links span,.dash-close,.dash-signout){color:#e9faf7!important}
+body .dash-sidebar :is(.dash-nav button,.dash-policy-links button,.dash-signout,.dash-profile){background:transparent!important;box-shadow:none!important;border-color:#ffffff24!important}
+body .dash-sidebar .dash-nav button{min-height:44px;border-radius:11px!important}
+body .dash-sidebar .dash-nav button:is(:hover,.active){background:#17605f!important;color:white!important}
+body .dash-sidebar .dash-nav button.active{box-shadow:inset 3px 0 var(--warm)!important}
+body .dash-top{display:flex!important;gap:12px;align-items:center}
+body .dash-top-left{min-width:0;flex:1}
+body .dash-top-left h1{font-size:clamp(18px,2vw,28px)!important;line-height:1.2;letter-spacing:-.035em;overflow-wrap:anywhere}
+.campus-shortcuts{display:flex;gap:8px;margin-left:auto;order:4;flex:none}
+.campus-shortcuts button{position:relative;min-width:44px;padding:0 11px}
+.campus-shortcuts b{position:absolute;right:-4px;top:-4px;background:var(--warm);border-radius:20px;padding:2px 5px;font-size:11px;color:var(--deep)}
+body .mobile-bottom-nav button.active{color:#005e56!important;background:var(--mint)!important;border-radius:12px}
+body :is(.dash-panel,.workspace-item,.subscription-plan-card,.finance-expense,.trust-policy-section,.auth-modal,.trust-page,.ro-order){background:white!important;color:var(--student-ink)!important;border:1px solid var(--student-line)!important;border-radius:18px!important;box-shadow:var(--glass-shadow)!important;min-width:0}
+body .dialog-overlay{background:rgb(5 33 38 / .58)!important}
+body .auth-modal :is(input:not([type=checkbox],[type=radio]),textarea,select),body .finance-form :is(input,select,textarea){min-height:44px;font-size:16px;border-radius:11px!important;border:1px solid #abc2bf!important;background:#fbfdfc!important;color:var(--student-ink)!important}
+body .auth-modal .modal-close{min-width:44px;min-height:44px;background:white!important;color:var(--deep)!important;font-size:24px}
+body .campus-preview>img{width:100%;aspect-ratio:1.9;object-fit:cover;border-radius:13px}
+body .campus-preview{overflow-wrap:anywhere}
+body .campus-preview strong,.market-modal-price{color:var(--student-pine)!important;font-size:1.3rem}
+body .campus-preview .ui-btn{width:100%}
+body .chat-messages{background:#eef5f3!important}
+body .chat-bubble.outgoing{background:var(--student-pine)!important;color:white!important;border-radius:16px 16px 3px 16px!important}
+body .chat-bubble.outgoing :is(p,span){color:white!important}
+body .chat-bubble.incoming{background:white!important;color:var(--deep)!important;border-radius:16px 16px 16px 3px!important}
+body .chat-bubble p{overflow-wrap:anywhere}
+body .chat-composer button{min-width:44px;min-height:44px;background:var(--student-pine)!important}
+.campus-steps{display:flex;gap:5px}
+.campus-steps span{height:5px;flex:1;border-radius:6px;background:var(--student-line)}
+.campus-steps :is(span:first-child,.ready){background:var(--student-pine)}
+.campus-delivery,.campus-empty,.campus-alerts>p{padding:14px;background:#eff7f5;border-radius:12px;margin-block:12px}
+.campus-alerts>p button{width:100%;text-align:left!important;justify-content:flex-start!important;overflow-wrap:anywhere}
+.ro-order>strong[aria-live]{display:inline-block;background:var(--mint);color:#004d43;border-radius:8px;padding:7px 10px}
+.ro-order:is([data-stage=declined],[data-stage=cancelled])>strong{background:#ffebe3;color:#8a3117}
+.ro-order li[aria-current]{border-radius:5px}
+body :is(.student-empty,.dash-empty){border:1px dashed #a2bbb5;border-radius:16px;padding:20px;color:var(--student-muted)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body .market-image-card img{transition:transform 220ms ease}
+ body .market-image-card:hover img{transform:scale(1.035)}
+}
+@media(max-width:900px){
+ body :is(.student-listing-grid,.marketplace-panel .market-horizontal,.marketplace-owner-grid,.saved-marketplace-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .campus-shortcuts span{display:none}
+}
+@media(max-width:680px){
+ body .student-hero{grid-template-columns:minmax(0,1fr);margin-block:12px 26px;border-radius:19px}
+ body .student-hero-copy{padding:22px 16px}
+ body .student-hero-photo{aspect-ratio:2.7;min-height:0}
+ .campus-search button{padding:0 10px}
+ .campus-tools{grid-template-columns:minmax(0,1fr);gap:9px}
+ .campus-tools select{width:100%;font-size:16px}
+ .campus-tools [role=group]{gap:6px}
+ .campus-tools [role=group] button{padding:0 9px;font-size:13px}
+ body .market-image-card .market-image-card-info{padding:10px!important}
+ body .market-image-card .market-card-actions{flex-direction:column}
+ body .market-card-actions .ui-btn{width:100%!important}
+ body .dash-top{gap:6px;padding-inline:10px!important}
+ body .dash-top-left h1{font-size:16px!important}
+ .campus-shortcuts{gap:4px}
+ .dashboard-shell .dash-kicker{display:none}
+ .ro-orders .ro-order ol{display:grid;grid-template-columns:1fr;gap:0}
+ .ro-orders .ro-order li{border-top:none;border-left:4px solid #cfdfda;padding-left:12px}
+ .ro-orders .ro-order li.done{border-color:var(--student-pine)}
+ .ro-orders .ro-order button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ body *,body *:before,body *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}
+}

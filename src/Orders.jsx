@@ -27,7 +27,7 @@ export function Checkout({listing,profile,onClose,onTrack}) {
   finally{B(false)}
  }
  return <div className="ro-order">
-  <h3 ref={heading} tabIndex={-1}>{review?'2 · Review order':'1 · Delivery details'}</h3>
+  <div className="campus-steps" aria-hidden="true"><span/><span className={review?'ready':''}/></div><h3 ref={heading} tabIndex={-1}>{review?'2 · Review order':'1 · Delivery details'}</h3>
   <strong>{listing.title} · {money(listing.price)}</strong>
   {review?<><p>{name} · {phone}</p><p>{address}</p>
    <p>One item. Your delivery details will be shared with the seller. No payment is taken here.</p>
@@ -81,17 +81,17 @@ export default function Orders({user,focusId,shop}){
   <div className="dash-action-row">{[false,true].map(v=><Button key={String(v)} aria-pressed={selling===v} variant={selling===v?'primary':'secondary'} onClick={()=>S(v)}>{v?'Incoming orders':'My purchases'}</Button>)}
   <Button variant="secondary" onClick={()=>{E('');reload()}}>Refresh</Button></div>
   {error&&<p role="alert">{error}</p>}
-  {!rows&&!error?<p>Loading orders…</p>:rows&&!list.length?<p>No {selling?'incoming orders':'purchases'} yet.</p>:null}
+  {!rows&&!error?<p>Loading orders…</p>:rows&&!list.length?<p className="campus-empty">No {selling?'incoming orders':'purchases'} yet.</p>:null}
   {list.map(o=>{
    const index=steps.indexOf(o.status);
-   return <article className="ro-order" key={o.id}>
+   return <article className="ro-order" data-stage={o.status} key={o.id}>
     <small>#{o.id.slice(0,8)} · {new Date(o.created_at).toLocaleString('en-IN')}</small>
     <h3>{o.title} · {money(o.price)}</h3>
     <strong aria-live="polite">{labels[index]||o.status}</strong>{' '}
     <Button variant="secondary" aria-expanded={open===o.id} onClick={()=>O(open===o.id?null:o.id)}>{open===o.id?'Hide details':selling?'Show details':'Track order'}</Button>
     {open===o.id&&<>
      {index>=0&&<ol>{labels.map((label,i)=><li key={label} aria-current={i===index?'step':undefined} className={i<=index?'done':''}>{i<index?'✓ ':''}{label}</li>)}</ol>}
-     <p>Delivery to <b>{o.contact_name}</b> · {o.phone}</p><p>{o.address}</p>
+     <div className="campus-delivery"><p>Delivery to <b>{o.contact_name}</b> · {o.phone}</p><p>{o.address}</p></div>
      {selling&&actions[index]&&<Button disabled={busy} onClick={()=>advance(o.id,steps[index+1])}>{actions[index]}</Button>}
      {index===0&&<Button disabled={busy} variant="secondary" onClick={()=>advance(o.id,selling?'declined':'cancelled')}>{selling?'Decline':'Cancel order'}</Button>}
     </>}
