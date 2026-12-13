@@ -1,9 +1,10 @@
+import AccountNav from './AccountNav';
 import Orders from './Orders';
 import Button from './components/ui/Button';
 import DialogOverlay from './components/ui/DialogOverlay';
 import RoommateExpensesPanel from './RoommateExpensesPanel';
 import React,{useEffect,useMemo,useState} from 'react';
-import {Activity,BarChart3,Bell,ChevronRight,Coins,Home,LayoutDashboard,LogOut,Menu,Package,ShoppingBag,Wallet,X,PlusCircle,UserRound,Save,MessageCircle} from 'lucide-react';
+import {Activity,BarChart3,Bell,Coins,Home,LayoutDashboard,LogOut,Menu,Package,ShoppingBag,Wallet,X,PlusCircle,UserRound,Save,MessageCircle} from 'lucide-react';
 import {supabase} from './lib/supabase';
 import ChatPanel from './ChatPanel'; import SubscriptionsPanel from './SubscriptionsPanel';
  import MarketplacePanel from './MarketplacePanel'; import MyListingsPanel from './MyListingsPanel'; import SavedItemsPanel from './SavedItemsPanel'; import SubscriptionManager from './SubscriptionManager'; import AdminAnalytics from './AdminAnalytics'; import DashboardWorkspacePanel from './components/dashboard/DashboardWorkspacePanel'; import TrustPage from './TrustPage';
@@ -48,39 +49,30 @@ export default function Dashboard({user,profile,onSignOut,onProfileUpdated}){
  const mine=useMemo(()=>rooms.filter(x=>x.user_id===user.id),[rooms,user.id]);
  const go=(k,id=null)=>{setThread(id);if(k==="alerts")reloadAlerts();if(k===active){setMobileOpen(false);return};window.history.pushState({dashboardView:k},'',`${window.location.pathname}?view=${encodeURIComponent(k)}`);setActive(k);setMobileOpen(false);window.scrollTo({top:0,behavior:'smooth'})};
  const title=active==="alerts"?"Notifications":active==='expenses'?'Roommate expenses':active==='marketplace'?'RoomOra Marketplace':active==='publish'?'Publish & my items':active==='saved'?'Saved items':active==='overview'?'Overview':active==='rooms'?(admin?'Rooms':'My rooms'):active==='activity'?'My activity':active==='users'?'Users':active==='products'?'Products':active==='orders'?'Orders':active==='inquiries'?'Inquiries':active==='contacts'?'Contacts':active==='subscriptions'?'Subscriptions':active==='analytics'?'Analytics':active==='history'?'Subscription history':active==='tokens'?'Tokens':'RoomOra';
- const infoRef=React.useRef(null);
- const openInfo=page=>{if(infoRef.current)infoRef.current.open=false;setMobileOpen(false);setTrustPage(page)};
+ const menuProps={
+  routes:nav[role],active,go,
+  unread:failed?'!':alerts.length===50?'50+':alerts.length,
+  profile:()=>{setMobileOpen(false);setProfileNotice('');setProfileOpen(true)},
+  signOut:onSignOut,
+  info:page=>{setMobileOpen(false);setTrustPage(page)}
+ };
  useEffect(()=>{
-  const close=e=>{if(infoRef.current&&!infoRef.current.contains(e.target))infoRef.current.open=false};
-  const escape=e=>{if(e.key==='Escape'){setMobileOpen(false);if(infoRef.current)infoRef.current.open=false}};
+  const escape=e=>{if(e.key==='Escape'&&!e.defaultPrevented)setMobileOpen(false)};
   const screen=window.matchMedia('(min-width:801px)');
   const resize=()=>setMobileOpen(false);
   screen.addEventListener('change',resize);
-  document.addEventListener('pointerdown',close);document.addEventListener('keydown',escape);
-  return ()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',escape);screen.removeEventListener('change',resize)};
+  document.addEventListener('keydown',escape);
+  return ()=>{document.removeEventListener('keydown',escape);screen.removeEventListener('change',resize)};
  },[]);
  const mobileNav=[['marketplace','Home',ShoppingBag],['saved','Saved',Package],['orders','Orders',Package],['chat','Chat',MessageCircle],['menu','Menu',Menu]];
  const saveProfile=async()=>{setProfileSaving(true);setProfileNotice('');const {data,error}=await supabase.from('profiles').update({display_name:profileForm.display_name.trim(),contact_email:profileForm.contact_email.trim(),contact_phone:profileForm.contact_phone.trim(),contact_address:profileForm.contact_address.trim(),updated_at:new Date().toISOString()}).eq('id',user.id).select().single();setProfileSaving(false);if(error){setProfileNotice(error.message);return}onProfileUpdated?.(data);setProfileOpen(false);window.dispatchEvent(new CustomEvent('roomora:toast',{detail:{type:'success',title:'Profile details saved.'}}))};
  return <div className="dashboard-shell"><DashboardToastHost/>
- <header className="ro-navbar">
-  <div className="ro-bar-inner" style={{'--cols':Math.ceil(nav[role].length/2)}}>
-   <div className="ro-bar-head">
-    <div className="ro-wordmark"><span className="brand-mark">R</span>RoomOra</div>
-    <h1>{active==='marketplace'?'Marketplace':title}</h1>
-    <div className="ro-account">
-     <button onClick={()=>{setProfileNotice('');setProfileOpen(true)}}><UserRound size={17}/>Profile</button>
-     <details ref={infoRef}><summary>About & legal</summary><div><button onClick={()=>openInfo("about")}>About RoomOra</button><button onClick={()=>openInfo("owner")}>Owner &amp; responsibility</button><button onClick={()=>openInfo("developer")}>Developer</button><button onClick={()=>openInfo("terms")}>Terms &amp; Conditions</button><button onClick={()=>openInfo("privacy")}>Privacy notice</button></div></details>
-     <button onClick={onSignOut}><LogOut size={17}/>Sign out</button>
-    </div>
-   </div>
-   <nav aria-label="Account navigation">
-    {nav[role].map(([k,label,Icon])=><button key={k} aria-current={active===k?'page':undefined} onClick={()=>go(k)}>
-      <Icon size={17} aria-hidden="true"/><span>{{alerts:'Alerts',publish:'My listings',expenses:'Expenses',history:'Plan history',saved:'Saved'}[k]||label}</span>
-      {k==='alerts'&&(failed||alerts.length>0)&&<b>{failed?'!':alerts.length===50?'50+':alerts.length}</b>}
-    </button>)}
-   </nav>
+ <header className="account-header">
+  <div className="account-inner">
+   <div className="ro-wordmark"><span className="brand-mark">R</span>RoomOra</div>
+   <AccountNav {...menuProps}/>
   </div>
- </header><aside aria-label="Mobile menu" className={mobileOpen?'dash-sidebar open':'dash-sidebar'}><div className="dash-brand"><span className="brand-mark">R</span><span>Room<span>Ora</span></span><button className="dash-close" aria-label="Close navigation" onClick={()=>setMobileOpen(false)}><X size={18}/></button></div><div className="dash-profile"><div className="dash-avatar">{(profile?.display_name||user?.email||'R').slice(0,1).toUpperCase()}</div><div><b>{profile?.display_name||'RoomOra user'}</b><span>{admin?'Administrator':role}</span></div></div><nav className="dash-nav" aria-label="Dashboard">{nav[role].map(([k,label,Icon])=><button key={k} aria-current={k===active?'page':undefined} className={active===k?'active':''} onClick={()=>go(k)}><Icon size={17}/><span>{label}{k==='alerts'&&(failed?' (!)':alerts.length?' ('+alerts.length+(alerts.length===50?'+':'')+')':'')}</span><ChevronRight size={14}/></button>)}</nav><nav className="dash-policy-links" aria-label="Trust and legal"><span>TRUST &amp; LEGAL</span><button onClick={()=>openInfo("about")}>About RoomOra</button><button onClick={()=>openInfo("owner")}>Owner &amp; responsibility</button><button onClick={()=>openInfo("developer")}>Developer</button><button onClick={()=>openInfo("terms")}>Terms &amp; Conditions</button><button onClick={()=>openInfo("privacy")}>Privacy notice</button></nav><button className="dash-signout" onClick={onSignOut}><LogOut size={17}/> Sign out</button></aside>{mobileOpen&&<button className="dash-overlay" aria-label="Dismiss navigation" onClick={()=>setMobileOpen(false)}/>}<main className="dash-main"><header className="dash-top"><button className="dash-profile-btn" title="Profile and contact details" aria-label="Profile and contact details" onClick={()=>{setProfileNotice('');setProfileOpen(true)}}><UserRound size={18}/></button><div className="dash-top-left"><div><span className="dash-kicker">ROOMORA {role.toUpperCase()}</span><h1>{title}</h1></div></div>
+ </header><aside aria-label="Mobile menu" className={mobileOpen?'dash-sidebar open':'dash-sidebar'}><div className="dash-brand"><span className="brand-mark">R</span><span>Room<span>Ora</span></span><button className="dash-close" aria-label="Close navigation" onClick={()=>setMobileOpen(false)}><X size={18}/></button></div><div className="dash-profile"><div className="dash-avatar">{(profile?.display_name||user?.email||'R').slice(0,1).toUpperCase()}</div><div><b>{profile?.display_name||'RoomOra user'}</b><span>{admin?'Administrator':role}</span></div></div>{mobileOpen&&<AccountNav {...menuProps} mobile/>}</aside>{mobileOpen&&<button className="dash-overlay" aria-label="Dismiss navigation" onClick={()=>setMobileOpen(false)}/>}<main className="dash-main"><header className="dash-top"><button className="dash-profile-btn" title="Profile and contact details" aria-label="Profile and contact details" onClick={()=>{setProfileNotice('');setProfileOpen(true)}}><UserRound size={18}/></button><div className="dash-top-left"><div><span className="dash-kicker">ROOMORA {role.toUpperCase()}</span><h1>{title}</h1></div></div>
  <div className="campus-shortcuts"><button aria-label="Publish listing" onClick={()=>go('publish')}><PlusCircle size={20}/><span>Publish</span></button>
  <button aria-label={'Notifications, '+alerts.length+' unread'} onClick={()=>go('alerts')}><Bell size={19}/>{!!alerts.length&&<b>{alerts.length===50?'50+':alerts.length}</b>}</button></div></header><section className="dash-content">
  {active==='alerts'&&<section className="dash-panel campus-alerts">
@@ -101,3 +93,4 @@ export default function Dashboard({user,profile,onSignOut,onProfileUpdated}){
  {active==='subscriptions'&&admin&&<section className="dash-panel"><div className="dash-panel-head"><div><span>ADMIN</span><h3>Subscription plans</h3></div><Wallet size={18}/></div><SubscriptionManager plans={plans.filter(x=>['basic','premium'].includes(x.name.toLowerCase()))} onUpdated={refresh}/></section>}{active==='analytics'&&admin&&<AdminAnalytics/>}{active==='history'&&admin&&<AdminAnalytics historyOnly/>}{active==='tokens'&&admin&&<section className="dash-panel"><div className="dash-panel-head"><div><span>ADMIN</span><h3>Token activity</h3></div><Coins size={18}/></div>{transactions.map(t=><div className="dash-row" key={t.id}><div><b>{t.transaction_type}</b><span>{t.description}</span></div><strong>{t.amount}</strong></div>)}</section>}
  </section></main><nav className="mobile-bottom-nav" aria-label="Mobile navigation">{mobileNav.map(([k,label,Icon])=><button key={k} aria-current={k===active?'page':undefined} className={(k===active||(k==='menu'&&mobileOpen))?'active':''} onClick={()=>k==='menu'?setMobileOpen(v=>!v):k==='profile'?setProfileOpen(true):k==='publish'?go('publish'):go(k)}><Icon size={20}/><span>{label}</span></button>)}</nav>{profileOpen&&<DialogOverlay onMouseDown={e=>e.target===e.currentTarget&&setProfileOpen(false)}><section className="auth-modal profile-modal"><Button variant="secondary" iconOnly aria-label="Close dialog" className="modal-close" onClick={()=>setProfileOpen(false)}><X size={18}/></Button><div className="eyebrow"><UserRound size={14}/> PROFILE</div><h2>Your contact details</h2><p className="modal-copy">These details help buyers and sellers contact each other when shopping on RoomOra.</p><label className="form-label">Display name<input value={profileForm.display_name} maxLength={80} onChange={e=>setProfileForm(x=>({...x,display_name:e.target.value}))}/></label><label className="form-label">Contact email<input type="email" value={profileForm.contact_email} maxLength={160} onChange={e=>setProfileForm(x=>({...x,contact_email:e.target.value}))}/></label><label className="form-label">Phone number<input type="tel" value={profileForm.contact_phone} maxLength={30} onChange={e=>setProfileForm(x=>({...x,contact_phone:e.target.value}))}/></label><label className="form-label">Contact address / area<textarea rows="3" value={profileForm.contact_address} maxLength={250} onChange={e=>setProfileForm(x=>({...x,contact_address:e.target.value}))}/></label>{profileNotice&&<div className="auth-message">{profileNotice}</div>}<Button variant="primary" className="auth-submit" onClick={saveProfile} disabled={profileSaving}><Save size={15}/> {profileSaving?'Saving…':'Save profile'}</Button></section></DialogOverlay>}{trustPage&&<TrustPage page={trustPage} onClose={()=>setTrustPage(null)}/>}</div>
 }
+

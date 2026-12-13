@@ -1,0 +1,33 @@
+.account-header{display:none}
+.account-groups,.account-group{min-width:0;position:relative}
+.account-groups button{display:flex;align-items:center;gap:9px;cursor:pointer;font:600 14px/1.2 system-ui;min-height:44px;width:100%;padding:8px 12px;border:0;border-radius:10px;background:white;color:#143b41;text-align:left}
+.account-groups .group-main{background:#153f47;color:white;box-shadow:inset 0 0 0 1px #ffffff30;position:relative;height:48px;justify-content:center;text-align:center}
+.account-groups .group-main:hover,.account-groups .group-main[aria-expanded=true]{background:#23605f}
+.account-groups .group-main:is([aria-current],.selected){background:#daf5e9;color:#092f38}
+.account-groups button svg{flex:none}
+.account-groups button[aria-expanded=true]>svg:last-of-type{transform:rotate(180deg)}
+.account-groups b{position:absolute;right:2px;top:-7px;background:#ffcf78;color:#092f38;font-size:11px;border-radius:20px;padding:2px 6px}
+.group-options{padding:6px;border-radius:14px;background:white;border:1px solid #d6e3e1;box-shadow:0 12px 32px #092f382b;margin-top:7px}
+.group-options[hidden]{display:none}
+.group-options button:is(:hover,[aria-current]){background:#daf5e9;color:#00584c}
+.group-options .option-logout{color:#a52d20}
+.group-options .legal-choices{border-left:2px solid #d6e3e1;margin-left:18px}
+.legal-choices button{font-size:13px}
+@media(min-width:801px){
+ .account-header{display:block;background:#092f38;color:white;position:relative;z-index:25}
+ .account-inner{display:flex;align-items:center;gap:22px;padding:16px clamp(16px,3vw,44px);max-width:1340px;margin:auto}
+ .account-inner .ro-wordmark{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800}
+ .account-inner .account-groups{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .account-group .group-options{position:absolute;right:0;top:100%;width:max(100%,225px);max-height:min(70vh,540px);overflow:auto;z-index:2}
+ .account-groups .group-main{padding-inline:4px;gap:5px}
+}
+@media(min-width:801px) and (max-width:1100px){
+ .account-inner{flex-direction:column;gap:10px;padding-block:10px}
+ .account-inner .account-groups{width:100%}
+ .account-groups .group-main{font-size:13px}
+}
+@media(max-width:800px){
+ .dash-sidebar.open .account-groups{display:grid;gap:10px}
+ .dash-sidebar.open .group-main{justify-content:flex-start;text-align:left}
+ .dash-sidebar.open .group-main[aria-expanded] svg{margin-left:auto}
+}
