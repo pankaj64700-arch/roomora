@@ -2,7 +2,7 @@ import Button from '../ui/Button';
 import React from 'react';
 import {Bookmark,MapPin,Pencil,Trash2} from 'lucide-react';
 import MarketplaceImage from './MarketplaceImage';
-import {formatMarketplacePrice,categoryLabel} from './marketplace';
+import {formatMarketplacePrice} from './marketplace';
 
 export default function MarketplaceCard({item,onOpen,onSave,saved=false,owner=false,onEdit,onDelete}) {
  const open=()=>onOpen?.(item);
@@ -14,7 +14,7 @@ export default function MarketplaceCard({item,onOpen,onSave,saved=false,owner=fa
   <button type="button" className="market-card-open" onClick={owner?()=>onEdit?.(item):open} aria-label={`${owner?"Edit":"View details for"} ${item.title}`}>
    <div className="market-image-card-media">
     <MarketplaceImage item={item} alt={item.title}/>
-    <span className="market-card-category">{categoryLabel(item.category)}</span>
+
    </div>
    <div className="market-image-card-info">
     <strong>{item.title}</strong>
